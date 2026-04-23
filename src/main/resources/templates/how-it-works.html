@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>How It Works — ResumeIQ</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a th:href="@{/}" class="nav-logo">
+        <div class="nav-logo-dot"></div>
+        ResumeIQ
+    </a>
+    <ul class="nav-links">
+        <li><a th:href="@{/}">Home</a></li>
+        <li><a th:href="@{/analyzer}">Analyzer</a></li>
+        <li><a th:href="@{/how-it-works}" class="active">How It Works</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <p class="section-label">The Process</p>
+        <h1>How ResumeIQ works</h1>
+        <p>A step-by-step breakdown of the NLP pipeline that powers the skill analysis engine.</p>
+    </div>
+
+    <!-- STEPS TIMELINE -->
+    <div class="steps-timeline">
+
+        <div class="step-item" style="animation-delay:0s">
+            <div class="step-num">1</div>
+            <div class="step-body">
+                <h3>Upload your resume</h3>
+                <p>Submit your resume in PDF or DOCX format through the web interface. ResumeIQ automatically detects the file type and routes it to the correct extraction engine — Apache PDFBox for PDFs and Apache POI for DOCX files.</p>
+            </div>
+        </div>
+
+        <div class="step-item" style="animation-delay:0.08s">
+            <div class="step-num">2</div>
+            <div class="step-body">
+                <h3>Text extraction</h3>
+                <p>Raw text is extracted from the uploaded file, preserving all content regardless of original layout or formatting. Tables, columns, bullet points, and text boxes are all parsed into a clean, flat text stream ready for analysis.</p>
+            </div>
+        </div>
+
+        <div class="step-item" style="animation-delay:0.16s">
+            <div class="step-num">3</div>
+            <div class="step-body">
+                <h3>NLP preprocessing</h3>
+                <p>The extracted text is normalized using Apache OpenNLP. This includes tokenization (splitting into words and phrases), lowercasing, stop-word removal, and stemming to prepare the content for accurate skill matching regardless of how skills are phrased.</p>
+            </div>
+        </div>
+
+        <div class="step-item" style="animation-delay:0.24s">
+            <div class="step-num">4</div>
+            <div class="step-body">
+                <h3>Skill extraction</h3>
+                <p>A curated technical skill dictionary is used to identify skills from both the resume and the job description. The system matches exact terms, common abbreviations, and known synonyms to maximize recall and minimize missed skills.</p>
+            </div>
+        </div>
+
+        <div class="step-item" style="animation-delay:0.32s">
+            <div class="step-num">5</div>
+            <div class="step-body">
+                <h3>Skills comparison &amp; scoring</h3>
+                <p>Resume skills are compared against the job's required skills. A match score is calculated as the percentage of job-required skills found in the resume. Matched, missing, and extra skills are all identified and categorized separately.</p>
+            </div>
+        </div>
+
+        <div class="step-item" style="animation-delay:0.4s">
+            <div class="step-num">6</div>
+            <div class="step-body">
+                <h3>Results &amp; recommendations</h3>
+                <p>A detailed report is generated showing the match score, matched skills, missing skills, category-level breakdowns, and personalized recommendations. All results are stored in MySQL via Spring Data JPA for record keeping.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TECHNOLOGY STACK -->
+    <div class="card" style="background:var(--bg-dark);margin-top:3rem;margin-bottom:1.5rem;">
+        <h3 style="font-size:16px;font-weight:600;color:#F4F1EC;margin-bottom:0.4rem;">Technology Stack</h3>
+        <p style="font-size:13px;color:rgba(244,241,236,0.45);margin-bottom:1.25rem;">
+            The tools and frameworks powering ResumeIQ.
+        </p>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <div class="tech-item-label">Language</div>
+                <div class="tech-item-value">Java 22</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-item-label">Framework</div>
+                <div class="tech-item-value">Spring Boot 3.2</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-item-label">Frontend</div>
+                <div class="tech-item-value">Thymeleaf + HTML/CSS/JS</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-item-label">Database</div>
+                <div class="tech-item-value">MySQL + Spring JPA</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-item-label">NLP Engine</div>
+                <div class="tech-item-value">Apache OpenNLP 2.3</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-item-label">PDF Parsing</div>
+                <div class="tech-item-value">Apache PDFBox 3.0</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-item-label">DOCX Parsing</div>
+                <div class="tech-item-value">Apache POI 5.2</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-item-label">Build Tool</div>
+                <div class="tech-item-value">Maven</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCOPE NOTE -->
+    <div class="card" style="margin-bottom:3rem;">
+        <div class="card-title">
+            <div class="card-title-dot" style="background:var(--amber);"></div>
+            Project Scope
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div>
+                <p style="font-size:13px;font-weight:600;color:var(--teal);margin-bottom:0.5rem;">✓ What this system does</p>
+                <ul style="font-size:13px;color:var(--text-muted);line-height:2;padding-left:1rem;list-style:disc;">
+                    <li>Supports PDF and DOCX resume formats</li>
+                    <li>Rule-based NLP skill extraction</li>
+                    <li>Technical skill matching and scoring</li>
+                    <li>Skill gap identification</li>
+                    <li>Category-wise breakdown</li>
+                    <li>Stores results in MySQL database</li>
+                </ul>
+            </div>
+            <div>
+                <p style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:0.5rem;">○ Future enhancements</p>
+                <ul style="font-size:13px;color:var(--text-muted);line-height:2;padding-left:1rem;list-style:disc;">
+                    <li>Machine learning for better ranking</li>
+                    <li>Multiple language support</li>
+                    <li>LinkedIn profile integration</li>
+                    <li>Batch resume processing</li>
+                    <li>Career improvement recommendations</li>
+                    <li>Resume scoring history dashboard</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center;padding-bottom:4rem;">
+        <p style="font-size:15px;color:var(--text-muted);margin-bottom:1.5rem;">Ready to analyze your resume?</p>
+        <a th:href="@{/analyzer}" class="btn-primary">Try the Analyzer →</a>
+    </div>
+</div>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

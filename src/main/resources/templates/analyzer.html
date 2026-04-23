@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analyzer — ResumeIQ</title>
+  <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a th:href="@{/}" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    ResumeIQ
+  </a>
+  <ul class="nav-links">
+    <li><a th:href="@{/}">Home</a></li>
+    <li><a th:href="@{/analyzer}" class="active">Analyzer</a></li>
+    <li><a th:href="@{/how-it-works}">How It Works</a></li>
+  </ul>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toast-icon">✓</span>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Analyzing your resume...</div>
+  <div class="loading-steps">
+    <div class="loading-step current" id="ls1">
+      <div class="loading-step-dot"></div>Extracting text from document
+    </div>
+    <div class="loading-step" id="ls2">
+      <div class="loading-step-dot"></div>Running NLP preprocessing
+    </div>
+    <div class="loading-step" id="ls3">
+      <div class="loading-step-dot"></div>Identifying candidate skills
+    </div>
+    <div class="loading-step" id="ls4">
+      <div class="loading-step-dot"></div>Parsing job description
+    </div>
+    <div class="loading-step" id="ls5">
+      <div class="loading-step-dot"></div>Calculating match score
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <div class="page-header">
+    <p class="section-label">Resume Analyzer</p>
+    <h1>Analyze a Resume</h1>
+    <p>Upload the candidate's resume and paste the job description to get an instant skill match report.</p>
+  </div>
+
+  <!-- ERROR MESSAGE (shown when Thymeleaf passes error) -->
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+  <!-- UPLOAD FORM — posts to /analyze -->
+  <form id="analyzeForm"
+        th:action="@{/analyze}"
+        method="post"
+        enctype="multipart/form-data"
+        onsubmit="return handleSubmit(event)">
+
+    <div class="two-col" style="margin-bottom: 1.5rem;">
+
+      <!-- LEFT: Resume Upload -->
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-dot"></div>
+          Resume Upload
+        </div>
+
+        <div class="upload-zone" id="uploadZone">
+          <input type="file"
+                 name="resumeFile"
+                 id="resumeFile"
+                 accept=".pdf,.docx"
+                 required
+                 onchange="handleFileSelect(event)"/>
+          <div class="upload-icon">📤</div>
+          <h4>Drop your resume here</h4>
+          <p>or click to browse from your device</p>
+          <div class="upload-types">
+            <span class="upload-badge">PDF</span>
+            <span class="upload-badge">DOCX</span>
+          </div>
+        </div>
+
+        <div class="file-selected" id="fileSelected">
+          <div class="file-selected-icon">✓</div>
+          <div>
+            <div class="file-selected-name" id="fileName">resume.pdf</div>
+            <div class="file-selected-size" id="fileSize">0 KB</div>
+          </div>
+        </div>
+
+        <p style="font-size:12px;color:var(--text-hint);margin-top:1rem;">
+          Supported formats: PDF, DOCX &nbsp;·&nbsp; Max size: 10 MB
+        </p>
+      </div>
+
+      <!-- RIGHT: Job Description -->
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-dot"></div>
+          Job Description
+        </div>
+
+        <textarea class="jd-textarea"
+                  name="jobDescription"
+                  id="jobDesc"
+                  placeholder="Paste the full job description here. Include required skills, responsibilities, and qualifications for best results..."
+                  maxlength="5000"
+                  required
+                  oninput="updateCharCount()"></textarea>
+
+        <div class="char-count">
+          <span id="charCount">0</span> / 5000 characters
+        </div>
+
+        <div style="margin-top: 1rem;">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:0.6rem;font-weight:500;">
+            Quick-fill example:
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="quick-fill-btn" onclick="fillExample('java')">Java Developer</button>
+            <button type="button" class="quick-fill-btn" onclick="fillExample('data')">Data Analyst</button>
+            <button type="button" class="quick-fill-btn" onclick="fillExample('web')">Web Developer</button>
+            <button type="button" class="quick-fill-btn" onclick="fillExample('fullstack')">Full Stack</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT BUTTON -->
+    <div style="display:flex;justify-content:center;margin: 2rem 0 3rem;">
+      <button type="submit" class="btn-primary" id="analyzeBtn" style="font-size:16px;padding:16px 48px;">
+        <span id="btnText">✦ &nbsp;Run Analysis</span>
+        <span id="btnSpinner" style="display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;"></span>
+      </button>
+    </div>
+
+  </form>
+</div>
+
+<script th:src="@{/js/main.js}"></script>
+<script>
+  // Drag and drop
+  const uz = document.getElementById('uploadZone');
+  uz.addEventListener('dragover', e => { e.preventDefault(); uz.classList.add('drag-over'); });
+  uz.addEventListener('dragleave', () => uz.classList.remove('drag-over'));
+  uz.addEventListener('drop', e => {
+      e.preventDefault();
+      uz.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file) {
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          document.getElementById('resumeFile').files = dt.files;
+          handleFileSelect({ target: { files: [file] } });
+      }
+  });
+
+  function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const ext = file.name.split('.').pop().toUpperCase();
+      const size = (file.size / 1024).toFixed(0);
+      document.getElementById('fileName').textContent = file.name;
+      document.getElementById('fileSize').textContent = size + ' KB · ' + ext;
+      document.getElementById('fileSelected').classList.add('show');
+      showToast('✓', file.name + ' ready for analysis');
+  }
+
+  function updateCharCount() {
+      document.getElementById('charCount').textContent =
+          document.getElementById('jobDesc').value.length;
+  }
+
+  function handleSubmit(e) {
+      const file = document.getElementById('resumeFile').files[0];
+      const jd   = document.getElementById('jobDesc').value.trim();
+      if (!file) { showToast('⚠', 'Please upload a resume first'); return false; }
+      if (!jd)   { showToast('⚠', 'Please paste a job description'); return false; }
+
+      // Show loading overlay
+      document.getElementById('loadingOverlay').classList.add('show');
+      document.getElementById('btnText').style.display    = 'none';
+      document.getElementById('btnSpinner').style.display = 'block';
+      document.getElementById('analyzeBtn').disabled      = true;
+
+      // Animate loading steps
+      const steps = ['ls1','ls2','ls3','ls4','ls5'];
+      let si = 0;
+      const interval = setInterval(() => {
+          if (si > 0) document.getElementById(steps[si-1]).className = 'loading-step done';
+          if (si < steps.length) {
+              document.getElementById(steps[si]).className = 'loading-step current';
+              si++;
+          } else {
+              clearInterval(interval);
+          }
+      }, 500);
+
+      return true; // allow form to submit
+  }
+
+  const examples = {
+      java: `We are looking for an experienced Java Backend Developer.\n\nRequired Skills:\n- Java (5+ years)\n- Spring Boot, Spring MVC\n- Hibernate / JPA\n- MySQL or PostgreSQL\n- RESTful API design\n- Git version control\n- Docker / containerization\n- Maven or Gradle\n- Unit testing with JUnit\n- Microservices architecture\n\nNice to have: Kubernetes, Apache Kafka, Redis, AWS`,
+
+      data: `Seeking a skilled Data Analyst with strong analytical skills.\n\nRequired Skills:\n- Python (Pandas, NumPy)\n- SQL and database querying\n- Data visualization (Tableau or Power BI)\n- Excel advanced\n- Statistical analysis\n- Machine learning basics\n- ETL pipelines\n- Data cleaning\n\nNice to have: R, Apache Spark, BigQuery, TensorFlow`,
+
+      web: `Full Stack Web Developer needed for our product team.\n\nRequired Skills:\n- HTML5, CSS3, JavaScript ES6\n- React.js or Angular\n- Node.js Express\n- REST APIs\n- MySQL or MongoDB\n- Git GitHub\n- Responsive design\n- TypeScript\n\nNice to have: Docker, AWS, GraphQL, Redis`,
+
+      fullstack: `Looking for a Full Stack Java Developer.\n\nRequired Skills:\n- Java Spring Boot\n- React.js or Angular\n- MySQL\n- REST API\n- HTML CSS JavaScript\n- Git\n- Maven\n- JPA Hibernate\n- Docker\n- Microservices\n\nNice to have: Kubernetes, Jenkins, Redis, RabbitMQ`
+  };
+
+  function fillExample(type) {
+      document.getElementById('jobDesc').value = examples[type];
+      updateCharCount();
+      showToast('📋', 'Example job description loaded');
+  }
+</script>
+</body>
+</html>

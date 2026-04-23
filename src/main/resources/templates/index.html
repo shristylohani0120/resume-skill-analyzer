@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ResumeIQ — Skill Analyzer</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a th:href="@{/}" class="nav-logo">
+        <div class="nav-logo-dot"></div>
+        ResumeIQ
+    </a>
+    <ul class="nav-links">
+        <li><a th:href="@{/}" class="active">Home</a></li>
+        <li><a th:href="@{/analyzer}">Analyzer</a></li>
+        <li><a th:href="@{/how-it-works}">How It Works</a></li>
+    </ul>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <span id="toast-icon">✓</span>
+    <span id="toast-msg">Done!</span>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <div class="hero-tag">✦ NLP-Powered Analysis</div>
+
+    <h1>Know exactly <em>where</em> you<br/>stand before you apply</h1>
+
+    <p class="hero-sub">
+        Upload your resume, paste a job description, and get an instant
+        skill-match score with actionable gap analysis.
+    </p>
+
+    <div class="hero-cta">
+        <a th:href="@{/analyzer}" class="btn-primary">Analyze My Resume →</a>
+        <a th:href="@{/how-it-works}" class="btn-outline">See How It Works</a>
+    </div>
+
+    <div class="hero-stats">
+        <div>
+            <span class="hero-stat-num">PDF &amp; DOCX</span>
+            <span class="hero-stat-label">Formats supported</span>
+        </div>
+        <div>
+            <span class="hero-stat-num">NLP</span>
+            <span class="hero-stat-label">Powered extraction</span>
+        </div>
+        <div>
+            <span class="hero-stat-num">&lt; 5s</span>
+            <span class="hero-stat-label">Average analysis time</span>
+        </div>
+        <div>
+            <span class="hero-stat-num">100%</span>
+            <span class="hero-stat-label">Objective scoring</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section class="features-section">
+    <div class="container">
+        <p class="section-label light">What ResumeIQ does</p>
+        <h2 class="section-title light">Everything a recruiter checks,<br/>in one automated pass</h2>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Multi-format parsing</h3>
+                <p>Reads PDF and DOCX resumes accurately, regardless of formatting style or layout complexity.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>NLP skill extraction</h3>
+                <p>Uses tokenization and text normalization via Apache OpenNLP to identify technical skills in any writing style.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Match score</h3>
+                <p>Generates a percentage score showing how well candidate skills align with job requirements.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Gap identification</h3>
+                <p>Highlights exactly which required skills are missing so you know precisely what to learn next.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant results</h3>
+                <p>Eliminates hours of manual screening — full analysis delivered in seconds with a clean report.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>Objective evaluation</h3>
+                <p>Rule-based matching removes human bias, ensuring every candidate is assessed on equal criteria.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HOW IT WORKS MINI STRIP ===== -->
+<section style="padding: 5rem 0; background: var(--bg);">
+    <div class="container" style="text-align: center;">
+        <p class="section-label">Simple 3-step process</p>
+        <h2 class="section-title" style="margin-bottom: 3rem;">Start analyzing in minutes</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; max-width: 800px; margin: 0 auto;">
+            <div>
+                <div style="width:56px;height:56px;background:var(--bg-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'DM Serif Display',serif;font-size:22px;color:#F4F1EC;">1</div>
+                <h3 style="font-size:16px;font-weight:600;margin-bottom:0.4rem;">Upload Resume</h3>
+                <p style="font-size:13px;color:var(--text-muted);">Drop your PDF or DOCX resume into the analyzer</p>
+            </div>
+            <div>
+                <div style="width:56px;height:56px;background:var(--bg-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'DM Serif Display',serif;font-size:22px;color:#F4F1EC;">2</div>
+                <h3 style="font-size:16px;font-weight:600;margin-bottom:0.4rem;">Paste Job Description</h3>
+                <p style="font-size:13px;color:var(--text-muted);">Add the job description you want to match against</p>
+            </div>
+            <div>
+                <div style="width:56px;height:56px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'DM Serif Display',serif;font-size:22px;color:#fff;">3</div>
+                <h3 style="font-size:16px;font-weight:600;margin-bottom:0.4rem;">Get Your Score</h3>
+                <p style="font-size:13px;color:var(--text-muted);">Instantly see your match score and skill gaps</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <a th:href="@{/analyzer}" class="btn-primary">Try It Now →</a>
+        </div>
+    </div>
+</section>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
